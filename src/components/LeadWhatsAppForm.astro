@@ -1,0 +1,246 @@
+---
+import { siteConfig } from '../config/site';
+
+export interface Props {
+  numero?: string;
+  mensagemPrefixo?: string;
+  formspreeEndpoint?: string;
+  servicos?: string[];
+  titulo?: string;
+  subtitulo?: string;
+  textoBotao?: string;
+  class?: string;
+}
+
+const {
+  numero = siteConfig.whatsapp,
+  mensagemPrefixo = `Olá, equipe ${siteConfig.nomeEmpresa}! Gostaria de solicitar um atendimento.`,
+  formspreeEndpoint = siteConfig.formspreeEndpoint ?? '',
+  servicos = [],
+  titulo = 'Solicite seu atendimento rápido',
+  subtitulo = 'Preencha os dados abaixo e continue direto no nosso WhatsApp oficial.',
+  textoBotao = 'Enviar e falar no WhatsApp',
+  class: className = '',
+} = Astro.props;
+
+const sanitizedNumber = numero.replace(/\D/g, '');
+const formId = `lead-wa-form-${Math.random().toString(36).slice(2, 8)}`;
+---
+
+<div
+  class={`w-full max-w-lg rounded-2xl border border-slate-200 bg-white p-5 sm:p-7 shadow-sm ${className}`.trim()}
+  data-lead-wa-wrapper
+>
+  <div class="mb-5">
+    <h2 class="text-xl sm:text-2xl font-bold text-[var(--color-text)] leading-tight">
+      {titulo}
+    </h2>
+    <p class="mt-1.5 text-sm sm:text-base text-[var(--color-text-muted)]">
+      {subtitulo}
+    </p>
+  </div>
+
+  <form
+    id={formId}
+    class="space-y-4"
+    data-whatsapp-number={sanitizedNumber}
+    data-message-prefix={mensagemPrefixo}
+    data-formspree-endpoint={formspreeEndpoint}
+    novalidate
+  >
+    <!-- Campo honeypot anti-spam oculto (apenas para Formspree opcional) -->
+    <div class="sr-only" aria-hidden="true">
+      <label for={`${formId}-gotcha`}>Não preencha este campo</label>
+      <input
+        id={`${formId}-gotcha`}
+        type="text"
+        name="_gotcha"
+        tabindex="-1"
+        autocomplete="off"
+      />
+    </div>
+
+    <div>
+      <label
+        for={`${formId}-nome`}
+        class="block text-sm font-medium text-[var(--color-text)] mb-1.5"
+      >
+        Seu nome <span class="text-red-600" aria-hidden="true">*</span>
+      </label>
+      <input
+        id={`${formId}-nome`}
+        name="nome"
+        type="text"
+        required
+        autocomplete="name"
+        placeholder="Como podemos chamar você?"
+        class="w-full min-h-[48px] rounded-xl border border-slate-300 bg-white px-4 py-3 text-base text-[var(--color-text)] placeholder:text-slate-400 focus:border-[var(--color-primary)] focus:outline-2 focus:outline-[var(--color-primary)]/20"
+      />
+    </div>
+
+    <div>
+      <label
+        for={`${formId}-servico`}
+        class="block text-sm font-medium text-[var(--color-text)] mb-1.5"
+      >
+        Serviço / Interesse <span class="text-red-600" aria-hidden="true">*</span>
+      </label>
+      {
+        servicos.length > 0 ? (
+          <select
+            id={`${formId}-servico`}
+            name="servico"
+            required
+            class="w-full min-h-[48px] rounded-xl border border-slate-300 bg-white px-4 py-3 text-base text-[var(--color-text)] focus:border-[var(--color-primary)] focus:outline-2 focus:outline-[var(--color-primary)]/20"
+          >
+            <option value="" disabled selected>
+              Selecione uma opção
+            </option>
+            {servicos.map((item) => (
+              <option value={item}>{item}</option>
+            ))}
+          </select>
+        ) : (
+          <input
+            id={`${formId}-servico`}
+            name="servico"
+            type="text"
+            required
+            placeholder="Ex.: Orçamento, Avaliação, Agendamento..."
+            class="w-full min-h-[48px] rounded-xl border border-slate-300 bg-white px-4 py-3 text-base text-[var(--color-text)] placeholder:text-slate-400 focus:border-[var(--color-primary)] focus:outline-2 focus:outline-[var(--color-primary)]/20"
+          />
+        )
+      }
+    </div>
+
+    <div>
+      <label
+        for={`${formId}-telefone`}
+        class="block text-sm font-medium text-[var(--color-text)] mb-1.5"
+      >
+        Telefone / WhatsApp <span class="text-xs font-normal text-[var(--color-text-muted)]">(opcional)</span>
+      </label>
+      <input
+        id={`${formId}-telefone`}
+        name="telefone"
+        type="tel"
+        inputmode="tel"
+        autocomplete="tel"
+        placeholder="(11) 99999-9999"
+        class="w-full min-h-[48px] rounded-xl border border-slate-300 bg-white px-4 py-3 text-base text-[var(--color-text)] placeholder:text-slate-400 focus:border-[var(--color-primary)] focus:outline-2 focus:outline-[var(--color-primary)]/20"
+      />
+    </div>
+
+    <p
+      data-form-error
+      role="alert"
+      class="hidden rounded-lg bg-red-50 px-3.5 py-2.5 text-sm text-red-700"
+    ></p>
+
+    <button
+      type="submit"
+      class="w-full min-h-[48px] inline-flex items-center justify-center gap-2.5 rounded-xl bg-[var(--color-accent)] hover:bg-[var(--color-accent-hover)] px-6 py-3.5 text-base font-semibold text-white shadow-sm transition-all duration-150 active:scale-[0.98] cursor-pointer"
+    >
+      <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path
+          d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.81 14.12c-.24.68-1.41 1.3-1.95 1.38-.51.08-1.15.11-1.85-.11-.43-.14-.98-.32-1.69-.63-2.97-1.28-4.91-4.27-5.06-4.47-.15-.2-1.21-1.61-1.21-3.07 0-1.46.77-2.18 1.04-2.48.27-.3.59-.37.79-.37.2 0 .39 0 .56.01.18.01.42-.07.66.5.24.59.83 2.04.91 2.19.07.15.12.33.02.53-.1.2-.15.33-.3.5-.15.17-.31.38-.45.51-.15.15-.3.31-.13.61.17.3.76 1.26 1.64 2.04 1.13 1.01 2.08 1.32 2.38 1.47.3.15.47.12.65-.07.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.72.81 2.02.96.3.15.49.22.57.35.07.12.07.72-.17 1.4z"
+        />
+      </svg>
+      <span>{textoBotao}</span>
+    </button>
+
+    <div
+      data-form-success
+      class="hidden rounded-xl border border-emerald-200 bg-emerald-50 p-4 text-sm text-emerald-900"
+    >
+      <p class="font-semibold">Mensagem pronta!</p>
+      <p class="mt-1">
+        Se o WhatsApp não abriu automaticamente,{' '}
+        <a
+          data-fallback-link
+          href="#"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="font-semibold underline underline-offset-2"
+        >
+          clique aqui para iniciar a conversa
+        </a>.
+      </p>
+    </div>
+  </form>
+</div>
+
+<script>
+  function initLeadWhatsAppForms() {
+    const forms = document.querySelectorAll<HTMLFormElement>(
+      'form[data-whatsapp-number]'
+    );
+
+    forms.forEach((form) => {
+      if (form.dataset.bound === 'true') return;
+      form.dataset.bound = 'true';
+
+      const errorBox = form.querySelector<HTMLElement>('[data-form-error]');
+      const successBox = form.querySelector<HTMLElement>('[data-form-success]');
+      const fallbackLink = form.querySelector<HTMLAnchorElement>('[data-fallback-link]');
+
+      form.addEventListener('submit', (event) => {
+        event.preventDefault();
+
+        const data = new FormData(form);
+        const nome = String(data.get('nome') ?? '').trim();
+        const servico = String(data.get('servico') ?? '').trim();
+        const telefone = String(data.get('telefone') ?? '').trim();
+        const honeypot = String(data.get('_gotcha') ?? '').trim();
+
+        if (!nome || !servico) {
+          if (errorBox) {
+            errorBox.textContent =
+              'Por favor, informe seu nome e o serviço de interesse.';
+            errorBox.classList.remove('hidden');
+          }
+          successBox?.classList.add('hidden');
+          return;
+        }
+
+        errorBox?.classList.add('hidden');
+
+        const whatsappNumber = form.dataset.whatsappNumber ?? '';
+        const prefix = form.dataset.messagePrefix ?? '';
+        const lines = [
+          prefix,
+          `• Nome: ${nome}`,
+          `• Interesse: ${servico}`,
+        ];
+        if (telefone) {
+          lines.push(`• Telefone: ${telefone}`);
+        }
+
+        const fullMessage = lines.join('\n');
+        const waUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(fullMessage)}`;
+
+        const formspreeEndpoint = form.dataset.formspreeEndpoint?.trim();
+        if (formspreeEndpoint && !honeypot) {
+          fetch(formspreeEndpoint, {
+            method: 'POST',
+            headers: { Accept: 'application/json' },
+            body: data,
+            keepalive: true,
+          }).catch(() => {
+            // Falha silenciosa no backup por e-mail para nunca bloquear o WhatsApp
+          });
+        }
+
+        if (fallbackLink) {
+          fallbackLink.href = waUrl;
+        }
+        successBox?.classList.remove('hidden');
+
+        window.open(waUrl, '_blank', 'noopener,noreferrer');
+      });
+    });
+  }
+
+  initLeadWhatsAppForms();
+  document.addEventListener('astro:page-load', initLeadWhatsAppForms);
+</script>

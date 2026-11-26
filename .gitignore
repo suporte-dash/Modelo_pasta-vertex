@@ -1,0 +1,26 @@
+# Dependências
+node_modules/
+
+# Build e cache do Astro
+dist/
+.astro/
+
+# Logs e arquivos temporários
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+*.log
+*.tmp
+*.temp
+.DS_Store
+Thumbs.db
+
+# Variáveis de ambiente locais
+.env
+.env.*
+!.env.example
+
+# IMPORTANTE: Governança do projeto (NUNCA ignorar)
+# !.agents/
+# !PROJECT_STATE.md

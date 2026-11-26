@@ -1,0 +1,25 @@
+====================================================================
+PASTA DE ENTREGA DE DESIGN — INSTRUÇÕES PARA O MATEUS
+====================================================================
+
+Olá, Mateus!
+
+Esta pasta (`entrega-design/`) é o local oficial para você subir os
+materiais visuais de cada novo projeto de landing page.
+
+O QUE VOCÊ DEVE COLOCAR AQUI:
+1. `rascunho.html`
+   - O arquivo HTML/CSS de referência exportado ou montado por você.
+2. Imagens brutas (fotos, banners, logos, ícones)
+   - Pode enviar em PNG, JPG ou SVG originais em alta resolução.
+   - Nós vamos converter e otimizar tudo para WebP em `public/images/`.
+3. Fontes do Google Fonts utilizadas
+   - Informe aqui (ou em um arquivo `fontes.txt` dentro desta pasta)
+     quais são os nomes das fontes do Google Fonts usadas no layout
+     (ex.: Inter, Plus Jakarta Sans, Playfair Display, pesos 400, 600, 700).
+
+DICA:
+- Não precisa se preocupar com otimização de peso das imagens antes de
+  subir aqui — mande os arquivos originais limpos que o fluxo de build
+  prepara tudo para máxima performance no Google PageSpeed.
+====================================================================

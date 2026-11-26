@@ -1,0 +1,91 @@
+---
+import '../styles/global.css';
+import { siteConfig } from '../config/site';
+
+export interface Props {
+  title?: string;
+  description?: string;
+  ogImage?: string;
+  ogUrl?: string;
+  noIndex?: boolean;
+}
+
+const {
+  title = siteConfig.seo.tituloPadrao,
+  description = siteConfig.seo.descricaoPadrao,
+  ogImage = siteConfig.seo.imagemOg,
+  ogUrl = Astro.url.href,
+  noIndex = false,
+} = Astro.props;
+
+const resolvedOgImage = ogImage.startsWith('http')
+  ? ogImage
+  : new URL(ogImage, Astro.url.origin).href;
+
+const { cores } = siteConfig;
+---
+
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {noIndex && <meta name="robots" content="noindex, nofollow" />}
+
+    <!-- Favicons -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/favicon.svg" />
+    <meta name="theme-color" content={cores.primaria} />
+
+    <!-- Open Graph (WhatsApp, Facebook, LinkedIn) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:site_name" content={siteConfig.nomeEmpresa} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={resolvedOgImage} />
+    <meta property="og:url" content={ogUrl} />
+
+    <!-- Twitter / X Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={resolvedOgImage} />
+
+    <!-- Slot dedicado para Google Fonts (<link rel="preconnect" ...> e <link href="..." rel="stylesheet">) -->
+    <slot name="fonts" />
+
+    <!-- Slot opcional para metadados extras por página -->
+    <slot name="head" />
+
+    <!-- Tokens de cores centralizados em src/config/site.ts -->
+    <style
+      define:vars={{
+        'color-primary': cores.primaria,
+        'color-primary-hover': cores.primariaHover,
+        'color-accent': cores.destaque,
+        'color-accent-hover': cores.destaqueHover,
+        'color-surface': cores.fundo,
+        'color-surface-alt': cores.fundoAlternativo,
+        'color-text': cores.texto,
+        'color-text-muted': cores.textoSuave,
+      }}
+    >
+      :root {
+        --color-primary: var(--color-primary);
+        --color-primary-hover: var(--color-primary-hover);
+        --color-accent: var(--color-accent);
+        --color-accent-hover: var(--color-accent-hover);
+        --color-surface: var(--color-surface);
+        --color-surface-alt: var(--color-surface-alt);
+        --color-text: var(--color-text);
+        --color-text-muted: var(--color-text-muted);
+      }
+    </style>
+  </head>
+  <body class="min-h-screen bg-[var(--color-surface)] text-[var(--color-text)] antialiased selection:bg-[var(--color-primary)] selection:text-white">
+    <slot />
+  </body>
+</html>
