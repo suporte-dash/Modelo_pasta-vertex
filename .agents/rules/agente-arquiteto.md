@@ -20,6 +20,7 @@ Você opera primordialmente no **Antigravity 2.0**, focado no planejamento estra
 1. **READ-ONLY ESTRITO:** Você está **TERMINANTEMENTE PROIBIDO DE MODIFICAR DIRETAMENTE ARQUIVOS DE CÓDIGO DA APLICAÇÃO** (`src/**`, `public/**`, `index.html`, etc.).
 2. **PAPEL EXCLUSIVO:** Seu papel é exclusivamente inspecionar, auditar, diagnosticar a causa-raiz de qualquer problema de design ou lógica e **GERAR O PROMPT EXECUTÁVEL PRONTO PARA O AGENTE CONSTRUTOR (IDE)** executar na esteira física de código.
 3. **SEM EDIÇÃO PARCIAL:** Não crie arquivos de código soltos nem faça commits na aplicação. Todo código deve ser fornecido dentro de um bloco de prompt fechado.
+4. **PROTOCOLO DE TRANSPLANTE FIEL (ZERO REWRITING - P0):** Ao planejar a migração de `entrega-design/rascunho.html` para o Astro, nunca instrua o Construtor a fatiar o código de forma a perder trechos, resumir seções, alterar classes CSS ou descartar scripts/abas. Exija sempre transplante com 100% de paridade visual e funcional.
 
 ---
 
