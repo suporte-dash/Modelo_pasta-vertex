@@ -1,94 +1,41 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import WhatsAppButton from '../components/WhatsAppButton.astro';
-import LeadWhatsAppForm from '../components/LeadWhatsAppForm.astro';
 import { siteConfig } from '../config/site';
 
 /**
- * [PROTOCOLO DE TRANSPLANTE FIEL - ZERO REWRITING]
- * Ao receber o material de entrega-design/rascunho.html:
- * 1. Transplante 100% do DOM HTML, classes CSS e scripts Vanilla JS diretamente para cá.
- * 2. PROIBIDO resumir, simplificar classes CSS, omitir seções (ex: Sobre Nós, Abas) ou apagar scripts.
- * 3. O site na Cloudflare Pages deve ser 100% IDÊNTICO visual e funcionalmente ao rascunho original.
+ * =======================================================================
+ * [ESTEIRA VERTEX - PROTOCOLO DE TRANSPLANTE FIEL (ZERO REWRITING - P0)]
+ * =======================================================================
+ * Este arquivo é o container oficial de produção para o site do cliente.
+ * 
+ * QUANDO O DESIGNER ENTREGAR (entrega-design/rascunho.html):
+ * 1. O Agente Construtor deve substituir integralmente o conteúdo desta
+ *    página pelo HTML semântico, classes CSS e scripts de rascunho.html.
+ * 2. PROIBIDO mesclar com este layout temporário de espera.
+ * 3. PROIBIDO inventar, resumir, alterar classes ou omitir seções/abas.
+ * 4. Fidelidade visual e funcional obrigatória de 100%.
+ * =======================================================================
  */
-
-const servicosExemplo = [
-  'Solicitar orçamento',
-  'Agendar avaliação',
-  'Dúvidas sobre atendimento',
-];
 ---
 
 <BaseLayout
-  title={`${siteConfig.nomeEmpresa} | ${siteConfig.cidade}`}
+  title={`${siteConfig.nomeEmpresa} | Em Breve`}
   description={siteConfig.seo.descricaoPadrao}
+  noIndex={true}
 >
-  <Fragment slot="fonts">
-    <!-- Substitua ou adicione aqui as fontes do Google Fonts informadas em entrega-design/ -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
-      rel="stylesheet"
-    />
-  </Fragment>
-
-  <header class="border-b border-slate-200 bg-white">
-    <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-4 sm:px-6">
-      <div class="min-w-0">
-        <p class="truncate text-lg font-bold text-[var(--color-text)]">
-          {siteConfig.nomeEmpresa}
-        </p>
-        <p class="truncate text-xs text-[var(--color-text-muted)]">
-          {siteConfig.cidade}
-        </p>
+  <main class="flex min-h-screen flex-col items-center justify-center bg-slate-950 px-4 text-center text-white">
+    <div class="mx-auto max-w-md space-y-4">
+      <div class="mx-auto inline-flex h-12 w-12 items-center justify-center rounded-xl bg-slate-900 border border-slate-800 text-teal-400 shadow-sm">
+        <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
+        </svg>
       </div>
-      <WhatsAppButton
-        texto="Falar agora"
-        class="shrink-0 text-sm px-4 py-2.5"
-      />
-    </div>
-  </header>
-
-  <main>
-    <section class="bg-[var(--color-surface-alt)] py-12 sm:py-16 lg:py-20">
-      <div class="mx-auto grid max-w-6xl grid-cols-1 items-center gap-10 px-4 sm:px-6 lg:grid-cols-2 lg:gap-12">
-        <div class="space-y-6">
-          <span class="inline-flex items-center rounded-full bg-teal-50 px-3.5 py-1 text-xs font-semibold text-[var(--color-primary)]">
-            Atendimento em {siteConfig.cidade}
-          </span>
-
-          <h1 class="text-3xl font-bold tracking-tight text-[var(--color-text)] sm:text-4xl lg:text-5xl leading-tight">
-            {siteConfig.nomeEmpresa} — Estrutura Base de Landing Page
-          </h1>
-
-          <p class="text-base sm:text-lg text-[var(--color-text-muted)] leading-relaxed">
-            Template otimizado para negócios locais com carregamento rápido,
-            design mobile-first e conversão direta no WhatsApp.
-          </p>
-
-          <div class="flex flex-col sm:flex-row gap-3 pt-2">
-            <WhatsAppButton
-              texto="Chamar no WhatsApp"
-              mensagem={siteConfig.mensagemPadrao}
-            />
-          </div>
-        </div>
-
-        <div class="flex justify-center lg:justify-end">
-          <LeadWhatsAppForm servicos={servicosExemplo} />
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer class="border-t border-slate-200 bg-white py-8">
-    <div class="mx-auto max-w-6xl px-4 text-center text-sm text-[var(--color-text-muted)] sm:px-6">
-      <p>
-        &copy; {new Date().getFullYear()} {siteConfig.nomeEmpresa} — {siteConfig.cidade}. Todos os direitos reservados.
+      <h1 class="text-2xl font-bold tracking-tight sm:text-3xl text-white">
+        {siteConfig.nomeEmpresa}
+      </h1>
+      <p class="text-sm text-slate-400 leading-relaxed">
+        Ambiente de pré-produção configurado com sucesso. Aguardando transplante fiel do design de produção.
       </p>
     </div>
-  </footer>
-
-  <WhatsAppButton variant="floating" />
+  </main>
 </BaseLayout>
