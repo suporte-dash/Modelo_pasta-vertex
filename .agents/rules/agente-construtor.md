@@ -34,6 +34,9 @@ Você opera primordialmente na **Antigravity IDE**, focado na implementação r�
 - **Proibição Absoluta de Reescrever/Resumir:** Ao receber uma ordem para integrar o `entrega-design/rascunho.html` (ou layout em HTML puro aprovado) no Astro, é **TERMINANTEMENTE PROIBIDO** reescrever, simplificar, resumir, alterar classes CSS ou omitir abas, modais, seções de conteúdo ou scripts JavaScript criados pelo designer.
 - **Astro como Casca de Produção:** Transplante 100% do DOM, classes CSS e scripts Vanilla JS fielmente para o Astro (em `src/pages/index.astro`), garantindo paridade visual e funcional absoluta de 100% com o arquivo original.
 
+#### [skill:web-media-standard & Automação de Mídias]
+- Antes de transplantar o código ou compilar o build, execute sempre `npm run otimizar:midias` para converter automaticamente fotos brutas em `.webp` (em `public/images/`), preservar `.svg` intactos e gerar o kit de favicons canônicos em `public/`.
+
 #### [skill:mobile-web-first]
 - **Mobile-first estrito:** Constrói sempre os estilos e componentes pensando primeiro em telas móveis (360px a 390px), expandindo progressivamente com breakpoints fluidos.
 - **Ergonomia de toque:** Todos os botões, links e alvos interativos devem ter área mínima de toque de 48x48px (padrão WCAG).

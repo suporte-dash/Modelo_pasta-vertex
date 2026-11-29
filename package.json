@@ -7,7 +7,8 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "astro": "astro"
+    "astro": "astro",
+    "otimizar:midias": "node scripts/otimizar-midias.mjs"
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.1.0",
@@ -15,6 +16,7 @@
     "tailwindcss": "^4.1.0"
   },
   "devDependencies": {
+    "sharp": "^0.35.6",
     "typescript": "^5.8.0"
   }
 }
