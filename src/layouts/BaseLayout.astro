@@ -15,16 +15,39 @@ const {
   title = siteConfig.seo.tituloPadrao,
   description = siteConfig.seo.descricaoPadrao,
   ogImage = siteConfig.seo.imagemOg,
-  ogUrl = Astro.url.href,
-  noIndex = false,
+  ogUrl = siteConfig.siteUrl || Astro.url.href,
+  noIndex = !siteConfig.emProducao,
   bodyClass = '',
 } = Astro.props;
 
+const baseUrl = siteConfig.siteUrl || Astro.url.origin;
 const resolvedOgImage = ogImage.startsWith('http')
   ? ogImage
-  : new URL(ogImage, Astro.url.origin).href;
+  : new URL(ogImage, baseUrl).href;
+
+const resolvedOgUrl = ogUrl.startsWith('http')
+  ? ogUrl
+  : new URL(ogUrl, baseUrl).href;
 
 const { cores } = siteConfig;
+
+// Schema.org LocalBusiness estruturado para Google Rich Results
+const schemaOrgData = {
+  '@context': 'https://schema.org',
+  '@type': siteConfig.tipoNegocio || 'LocalBusiness',
+  name: siteConfig.nomeEmpresa,
+  description: description,
+  url: resolvedOgUrl,
+  telephone: siteConfig.whatsapp,
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: siteConfig.cidade,
+    streetAddress: siteConfig.endereco || siteConfig.cidade,
+    addressCountry: 'BR',
+  },
+  image: resolvedOgImage,
+  priceRange: '$$',
+};
 ---
 
 <!doctype html>
@@ -36,25 +59,33 @@ const { cores } = siteConfig;
     <meta name="description" content={description} />
     {noIndex && <meta name="robots" content="noindex, nofollow" />}
 
-    <!-- Favicons -->
+    <!-- Favicons Canônicos (web-media-standard) -->
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="apple-touch-icon" href="/favicon.svg" />
+    <link rel="icon" type="image/webp" href="/favicon.webp" />
+    <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png" />
+    <link rel="apple-touch-icon" href="/favicon-48.png" />
+    <link rel="shortcut icon" href="/favicon.ico" />
     <meta name="theme-color" content={cores.primaria} />
 
-    <!-- Open Graph (WhatsApp, Facebook, LinkedIn) -->
+    <!-- Open Graph (WhatsApp Preview, Facebook, LinkedIn) -->
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="pt_BR" />
     <meta property="og:site_name" content={siteConfig.nomeEmpresa} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:image" content={resolvedOgImage} />
-    <meta property="og:url" content={ogUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:url" content={resolvedOgUrl} />
 
     <!-- Twitter / X Card -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={resolvedOgImage} />
+
+    <!-- Schema.org LocalBusiness (JSON-LD para Google Maps & Rich Snippets) -->
+    <script type="application/ld+json" set:html={JSON.stringify(schemaOrgData)} />
 
     <!-- Slot dedicado para Google Fonts (<link rel="preconnect" ...> e <link href="..." rel="stylesheet">) -->
     <slot name="fonts" />

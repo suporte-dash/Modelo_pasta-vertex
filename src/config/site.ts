@@ -12,9 +12,16 @@ export interface SiteColors {
 export interface SiteConfig {
   nomeEmpresa: string;
   cidade: string;
+  endereco?: string;
+  /** Tipo Schema.org: 'LocalBusiness' | 'AutoDealer' | 'Restaurant' | 'LegalService' | 'MedicalBusiness' etc. */
+  tipoNegocio?: string;
   /** Número completo com DDI e DDD, somente dígitos (ex.: "5511999999999"). */
   whatsapp: string;
   mensagemPadrao: string;
+  /** URL oficial do site (inicia como .pages.dev provisório e muda para o .com.br final). */
+  siteUrl?: string;
+  /** Chave Liga/Desliga: false = bloqueia robôs do Google no link de teste; true = libera indexação oficial. */
+  emProducao?: boolean;
   cores: SiteColors;
   /** Opcional: URL do Formspree (ex.: "https://formspree.io/f/seu_id") para cópia por e-mail. */
   formspreeEndpoint?: string;
@@ -28,8 +35,12 @@ export interface SiteConfig {
 export const siteConfig: SiteConfig = {
   nomeEmpresa: 'Empresa Modelo Local',
   cidade: 'São Paulo - SP',
+  endereco: 'Centro, São Paulo - SP',
+  tipoNegocio: 'LocalBusiness',
   whatsapp: '5511999999999',
-  mensagemPadrao: 'Olá! Vim pelo site e gostaria de solicitar um orçamento.',
+  mensagemPadrao: 'Olá! Vim pelo site e gostaria de solicitar um atendimento.',
+  siteUrl: 'https://modelo-pasta-vertex.pages.dev',
+  emProducao: false,
   cores: {
     primaria: '#0f766e',
     primariaHover: '#0d9488',
